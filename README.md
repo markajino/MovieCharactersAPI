@@ -1,41 +1,25 @@
-# Project Scope:
+# Movie Characters API
 
-Create a PostgreSQL database using Hibernate and expose it through a deployed Web API. Follow the guidelines given
-below, feel free to expand on the functionality. It must meet the minimum requirements prescribed
+REST API for managing movies, characters and franchises, built with Java 14, Spring Boot, Hibernate and PostgreSQL.
 
-Introduction and overview:
-You have been tasked with creating a datastore and interface to store and manipulate movie characters. It may be
-expanded over time to include other digital media, but for now, stick to movies.
-The application should be constructed in Spring Web and comprise of a database made in PostgreSQL through Hibernate
-with a RESTful API to allow users to manipulate the data. The database will store information about characters, movies
-they appear in, and the franchises these movies belong to. This should be able to be expanded on.
+## Endpoints
 
+| Resource | CRUD | Relations |
+| --- | --- | --- |
+| Movies | `/movies` | Set and list the characters in a movie |
+| Characters | `/characters` | |
+| Franchises | `/franchises` | Set and list the movies in a franchise, list its characters |
 
-## Project Stack: 
+Requests and responses use DTOs mapped with MapStruct. The tables are created by Hibernate and filled with sample data from `data.sql`.
 
-Springboot + Maven is used to build this project.
+## Database
 
-## Project Dependencies:
+![ERD diagram](https://user-images.githubusercontent.com/46632994/216759810-e4f005a1-5d6e-4145-9e16-61f5e46555f1.png)
 
-1. JPA/Hibernate (As an ORM tool to interact with database)
-2. Lombok (for removing the boilerplate code of getters, setters, and constructors kind of stuff)
-3. PostgresSQL (for the connection with database)
-4. MapStruct (For mapping the DTO's to model classes and model classes to dto's)
+## Run it
 
-## Project Requirements:
+You need Java 14, Maven and PostgreSQL. Create a database called `MovieCharactersApi`, set your username and password in `src/main/resources/application.properties`, then run `mvn spring-boot:run`.
 
-1. Intellij Ultimate 
-2. Postgres and PgAdmin 
-3. Java 14 
-4. Postgres SQL driver dependency
+## Authors
 
-## Database ERD
-
-![ERD Diagram](https://user-images.githubusercontent.com/46632994/216759810-e4f005a1-5d6e-4145-9e16-61f5e46555f1.png)
-
-## Maintainers
-**George Markozanis** - https://github.com/markajino
-
-**Christos Vlachos** - https://github.com/ChristosVlachos2000
-
-
+[George Markozanis](https://github.com/markajino) and [Christos Vlachos](https://github.com/ChristosVlachos2000). Built in 2023 during IBM's onboarding bootcamp with Noroff.
